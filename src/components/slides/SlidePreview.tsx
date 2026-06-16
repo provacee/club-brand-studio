@@ -13,16 +13,16 @@ const FDI = "var(--font-heading-inline, 'Escapulada', sans-serif)"
 const FB  = "var(--font-body, 'General Sans', sans-serif)"
 const FBSemi = "var(--font-body, 'General Sans', sans-serif)"
 
-// ─── Textura d'ones pel fons blau (portada / secció / tancament) ─────────────
-const WAVE_SVG = `<svg xmlns='http://www.w3.org/2000/svg' width='42' height='30'><path d='M0 15 Q5.5 5 11 15 T22 15 T33 15 T44 15' stroke='rgba(255,255,255,0.06)' stroke-width='2.5' fill='none'/><path d='M0 23 Q5.5 13 11 23 T22 23 T33 23 T44 23' stroke='rgba(255,255,255,0.04)' stroke-width='2.5' fill='none'/></svg>`
-const WAVE_BG: CSSProperties = {
+// ─── Fons de portada / tancament (imatge de marca) i secció (blau sòlid) ────
+const COVER_BG: CSSProperties = {
   backgroundColor: SLIDE_BLUE,
-  backgroundImage: [
-    "radial-gradient(ellipse 75% 65% at 32% 38%, rgba(50,95,210,.45), rgba(3,15,60,.3))",
-    `url("data:image/svg+xml,${encodeURIComponent(WAVE_SVG)}")`,
-  ].join(", "),
-  backgroundRepeat: "no-repeat, repeat",
-  backgroundSize: "100% 100%, 42px 30px",
+  backgroundImage: `url("/brand/backgrounds/portada-fons.jpg")`,
+  backgroundSize: "cover",
+  backgroundPosition: "center",
+  backgroundRepeat: "no-repeat",
+}
+const SOLID_BLUE_BG: CSSProperties = {
+  backgroundColor: SLIDE_BLUE,
 }
 
 // ─── Context d'edició compartit per tots els layouts ─────────────────────────
@@ -148,7 +148,7 @@ function Shield({ size = 80, style }: { size?: number; style?: CSSProperties }) 
 
 function Cover({ c, ctx }: LayoutProps) {
   return (
-    <div style={{ width: W, height: H, ...WAVE_BG, position: "relative", padding: "72px 80px" }}>
+    <div style={{ width: W, height: H, ...COVER_BG, position: "relative", padding: "72px 80px" }}>
       <Field id="title" value={c.title} placeholder="Títol de la presentació" ctx={ctx}
         base={{ fontFamily: FD, fontSize: 64, color: SLIDE_WHITE, lineHeight: 1.05, letterSpacing: ".01em", maxWidth: 760 }} />
 
@@ -166,7 +166,7 @@ function Cover({ c, ctx }: LayoutProps) {
 function Section({ c, ctx }: LayoutProps) {
   const autoNumber = String(ctx.sectionNumber ?? 1).padStart(2, "0")
   return (
-    <div style={{ width: W, height: H, ...WAVE_BG, position: "relative", padding: "48px 64px" }}>
+    <div style={{ width: W, height: H, ...SOLID_BLUE_BG, position: "relative", padding: "48px 64px" }}>
       <Shield size={44} />
 
       <Field id="number" value={c.number} placeholder={autoNumber} ctx={ctx}
@@ -277,7 +277,7 @@ function ImageTextSplit({ c, ctx }: LayoutProps) {
 
 function Closing({ ctx }: LayoutProps) {
   return (
-    <div style={{ width: W, height: H, ...WAVE_BG, position: "relative", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
+    <div style={{ width: W, height: H, ...COVER_BG, position: "relative", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center" }}>
       <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
         <Shield size={88} />
         <div style={{ fontFamily: FD, fontSize: 48, color: SLIDE_WHITE, lineHeight: 1.05 }}>
