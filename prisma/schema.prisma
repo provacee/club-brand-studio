@@ -1,0 +1,70 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserRole {
+  ADMIN
+  EDITOR
+  VIEWER
+}
+
+enum TemplateCategory {
+  CARTELL
+  PRESENTACIO
+  DOCUMENT
+  XARXES
+}
+
+enum DesignStatus {
+  DRAFT
+  PUBLISHED
+  ARCHIVED
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String?
+  avatarUrl String?
+  role      UserRole @default(VIEWER)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  designs Design[]
+}
+
+model Template {
+  id           String           @id @default(cuid())
+  name         String
+  description  String?
+  category     TemplateCategory
+  subtype      String           @unique
+  thumbnailUrl String?
+  isActive     Boolean          @default(true)
+  schema       Json
+  width        Int              @default(1080)
+  height       Int              @default(1080)
+  createdAt    DateTime         @default(now())
+  updatedAt    DateTime         @updatedAt
+
+  designs Design[]
+}
+
+model Design {
+  id          String       @id @default(cuid())
+  templateId  String
+  template    Template     @relation(fields: [templateId], references: [id])
+  createdById String
+  createdBy   User         @relation(fields: [createdById], references: [id])
+  name        String
+  status      DesignStatus @default(DRAFT)
+  content     Json         @default("{}")
+  pdfUrl      String?
+  pngUrl      String?
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}
