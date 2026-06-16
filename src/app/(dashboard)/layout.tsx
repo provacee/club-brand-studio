@@ -59,7 +59,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
               {CLUB.shortName}
             </p>
             <p className="text-[10px]" style={{ color: "rgba(255,255,255,.35)" }}>
-              Estudi de disseny
+              Comunicació
             </p>
           </div>
         </div>

@@ -135,7 +135,7 @@ function Shield({ size = 80, style }: { size?: number; style?: CSSProperties }) 
   return (
     // eslint-disable-next-line @next/next/no-img-element
     <img
-      src="/brand/logos/escut-principal.svg"
+      src="/brand/logos/escut-principal.png"
       alt="CE Europa"
       width={size}
       height={size}
@@ -164,14 +164,13 @@ function Cover({ c, ctx }: LayoutProps) {
 }
 
 function Section({ c, ctx }: LayoutProps) {
-  const number = String(ctx.sectionNumber ?? 1).padStart(2, "0")
+  const autoNumber = String(ctx.sectionNumber ?? 1).padStart(2, "0")
   return (
     <div style={{ width: W, height: H, ...WAVE_BG, position: "relative", padding: "48px 64px" }}>
       <Shield size={44} />
 
-      <div style={{ position: "absolute", top: 56, right: 64, fontFamily: FDI, fontSize: 110, color: SLIDE_WHITE, lineHeight: 1 }}>
-        {number}
-      </div>
+      <Field id="number" value={c.number} placeholder={autoNumber} ctx={ctx}
+        base={{ position: "absolute", top: 56, right: 64, fontFamily: FDI, fontSize: 110, color: SLIDE_WHITE, lineHeight: 1 }} />
 
       <Field id="title" value={c.title} placeholder="Nom secció" ctx={ctx}
         base={{ position: "absolute", bottom: 56, left: 64, fontFamily: FD, fontSize: 56, color: SLIDE_WHITE, lineHeight: 1.05, maxWidth: 600 }} />

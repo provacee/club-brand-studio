@@ -220,7 +220,7 @@ function StyleToolbar({ style, onChange }: { style: TextStyle; onChange: (patch:
 function ExportArea({ slides }: { slides: Slide[] }) {
   const meta = computeSlideMeta(slides)
   return (
-    <div style={{ position: "fixed", top: 0, left: "-9999px", width: 1280, zIndex: -1, pointerEvents: "none" }}>
+    <div id="export-area" style={{ position: "fixed", top: 0, left: 0, width: 1280, zIndex: -1, pointerEvents: "none" }}>
       {slides.map((slide, i) => (
         <div key={slide.id} id={`export-${slide.id}`} style={{ width: 1280, height: 720 }}>
           <SlidePreview
@@ -414,19 +414,37 @@ export function PresentationEditor({
     setExporting(true)
     try {
       await document.fonts.ready
+
+      // Espera que totes les imatges de l'àrea d'exportació estiguin carregades
+      const exportRoot = document.getElementById("export-area")
+      if (exportRoot) {
+        const imgs = Array.from(exportRoot.querySelectorAll("img"))
+        await Promise.all(imgs.map((img) =>
+          img.complete ? Promise.resolve() : new Promise((resolve) => {
+            img.addEventListener("load", resolve, { once: true })
+            img.addEventListener("error", resolve, { once: true })
+          })
+        ))
+      }
+
       const [{ default: html2canvas }, { default: jsPDF }] = await Promise.all([
         import("html2canvas"), import("jspdf"),
       ])
-      const pdf = new jsPDF({ orientation: "landscape", unit: "px", format: [1280, 720], compress: true })
 
-      for (let i = 0; i < slides.length; i++) {
-        const el = document.getElementById(`export-${slides[i].id}`)
-        if (!el) continue
-        const canvas = await html2canvas(el, { width: 1280, height: 720, scale: 3, useCORS: true, logging: false, backgroundColor: null })
+      // Captura totes les diapositives en paral·lel (molt més ràpid que seqüencial)
+      const canvases = await Promise.all(slides.map((slide) => {
+        const el = document.getElementById(`export-${slide.id}`)
+        if (!el) return null
+        return html2canvas(el, { width: 1280, height: 720, scale: 2, useCORS: true, logging: false, backgroundColor: "#ffffff" })
+      }))
+
+      const pdf = new jsPDF({ orientation: "landscape", unit: "px", format: [1280, 720], compress: true })
+      canvases.forEach((canvas, i) => {
+        if (!canvas) return
         const img = canvas.toDataURL("image/png")
         if (i > 0) pdf.addPage([1280, 720], "landscape")
         pdf.addImage(img, "PNG", 0, 0, 1280, 720)
-      }
+      })
       pdf.save(`${title.replace(/[^a-z0-9àáâäèéêëìíîïòóôöùúûü\s]/gi, "")}.pdf`)
     } catch (err) {
       console.error("Error exportant PDF:", err)

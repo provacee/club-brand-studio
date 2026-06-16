@@ -30,7 +30,7 @@ const fontBody = localFont({
 })
 
 export const metadata: Metadata = {
-  title: "CE Europa · Estudi de disseny",
+  title: "Europa Comunicació",
   description: "Eina de comunicació visual del Club Esportiu Europa",
 }
 

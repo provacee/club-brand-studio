@@ -31,7 +31,7 @@ export async function updateSession(request: NextRequest) {
 
   const { pathname } = request.nextUrl
 
-  const authRoutes = ["/login", "/register"]
+  const authRoutes = ["/login"]
   const isAuthRoute = authRoutes.some((r) => pathname.startsWith(r))
 
   if (!user && !isAuthRoute && pathname !== "/") {

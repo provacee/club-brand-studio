@@ -2,7 +2,6 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import Link from "next/link"
 import { createClient } from "@/lib/supabase/client"
 import Image from "next/image"
 
@@ -29,29 +28,47 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center px-4" style={{ background: "var(--bg-body)" }}>
+    <div
+      className="flex min-h-screen flex-col items-center justify-center px-4"
+      style={{ background: "var(--brand)" }}
+    >
       <div className="w-full max-w-sm">
 
-        {/* Logo */}
-        <div className="mb-8 flex flex-col items-center gap-3">
+        {/* Escut i wordmark */}
+        <div className="mb-10 flex flex-col items-center gap-4">
           <div className="relative h-16 w-16">
             <Image src="/brand/logos/escut-principal.svg" alt="CE Europa" fill className="object-contain" />
           </div>
           <div className="text-center">
-            <h1 className="text-2xl tracking-wide" style={{ color: "var(--text)", fontFamily: "var(--font-display)" }}>
-              CE Europa
+            <h1
+              className="text-3xl leading-none"
+              style={{ color: "#fff", fontFamily: "var(--font-display)", letterSpacing: ".02em" }}
+            >
+              EUROPA<br />COMUNICACIÓ
             </h1>
-            <p className="text-xs mt-0.5" style={{ color: "var(--text3)" }}>Estudi de disseny</p>
+            <p
+              className="text-[11px] font-semibold uppercase tracking-widest mt-3"
+              style={{ color: "rgba(255,255,255,.55)" }}
+            >
+              Eina de comunicació · CE Europa
+            </p>
           </div>
         </div>
 
-        {/* Card */}
-        <div className="rounded-[var(--radius-lg)] p-6" style={{ background: "var(--bg)", border: "1px solid var(--border)", boxShadow: "var(--shadow-sm)" }}>
-          <h2 className="text-base font-semibold mb-5" style={{ color: "var(--text)" }}>Inicia sessió</h2>
+        {/* Targeta d'accés */}
+        <div
+          className="rounded-[var(--radius-lg)] p-6"
+          style={{ background: "var(--brand-dark)", border: "1px solid rgba(255,255,255,.08)", boxShadow: "var(--shadow)" }}
+        >
+          <h2 className="text-sm font-semibold mb-1" style={{ color: "#fff" }}>Accés</h2>
+          <p className="text-xs mb-5" style={{ color: "rgba(255,255,255,.4)" }}>Introdueix les teves credencials</p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text2)" }}>
+              <label
+                className="block text-[10px] font-semibold uppercase tracking-widest mb-1.5"
+                style={{ color: "rgba(255,255,255,.45)" }}
+              >
                 Correu electrònic
               </label>
               <input
@@ -60,12 +77,15 @@ export default function LoginPage() {
                 onChange={(e) => setEmail(e.target.value)}
                 required
                 autoComplete="email"
-                placeholder="marc@ceeuropa.cat"
-                className="input-base"
+                className="w-full rounded-[var(--radius)] px-3 py-2.5 text-sm outline-none"
+                style={{ background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.1)", color: "#fff" }}
               />
             </div>
             <div>
-              <label className="block text-xs font-medium mb-1.5" style={{ color: "var(--text2)" }}>
+              <label
+                className="block text-[10px] font-semibold uppercase tracking-widest mb-1.5"
+                style={{ color: "rgba(255,255,255,.45)" }}
+              >
                 Contrasenya
               </label>
               <input
@@ -74,29 +94,27 @@ export default function LoginPage() {
                 onChange={(e) => setPassword(e.target.value)}
                 required
                 autoComplete="current-password"
-                placeholder="••••••••"
-                className="input-base"
+                className="w-full rounded-[var(--radius)] px-3 py-2.5 text-sm outline-none"
+                style={{ background: "rgba(255,255,255,.06)", border: "1px solid rgba(255,255,255,.1)", color: "#fff" }}
               />
             </div>
 
             {error && (
-              <div className="rounded-[var(--radius)] px-3 py-2.5 text-xs" style={{ background: "var(--red-dim)", color: "var(--red)" }}>
+              <div className="rounded-[var(--radius)] px-3 py-2.5 text-xs" style={{ background: "rgba(224,51,79,.15)", color: "#ff8a9b" }}>
                 {error}
               </div>
             )}
 
-            <button type="submit" disabled={loading} className="btn-primary w-full">
-              {loading ? "Entrant..." : "Entra"}
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full rounded-[var(--radius)] py-2.5 text-sm font-semibold flex items-center justify-center gap-2"
+              style={{ background: "#fff", color: "var(--brand)" }}
+            >
+              {loading ? "Entrant…" : "Entra →"}
             </button>
           </form>
         </div>
-
-        <p className="mt-5 text-center text-xs" style={{ color: "var(--text3)" }}>
-          No tens accés?{" "}
-          <Link href="/register" className="font-semibold" style={{ color: "var(--brand)" }}>
-            Registra&apos;t
-          </Link>
-        </p>
       </div>
     </div>
   )
